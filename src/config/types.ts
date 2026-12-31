@@ -21,7 +21,12 @@ type DistanceSteps = {
   // currency
 };
 
+export type TripOptions = {
+  inMobiZone?: boolean;
+};
+
 export type PackageConfig = {
+  isAvailable?: (minutes: number, passengers: number, options: TripOptions) => boolean;
   name: string;
   vehicle?: string;
   maxPassengers: number;

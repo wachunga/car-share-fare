@@ -14,6 +14,39 @@ describe('computeAllTripCosts', () => {
     expect(computed.length).toBeGreaterThan(4);
   });
 
+  describe('Mobi pay per ride', () => {
+    function mobiTrips(time: number, riders = 1, km = 5) {
+      return computeAllTripCosts(packages, time, km, riders, { inMobiZone: true }).filter(
+        trip => trip.service === 'Mobi'
+      );
+    }
+
+    it('requires confirmation that the trip is in the service area', () => {
+      const trips = computeAllTripCosts(packages, minutes, distance);
+      expect(trips.some(trip => trip.service === 'Mobi')).toBe(false);
+    });
+
+    it('charges one unlock fee plus the per-minute rate, regardless of distance', () => {
+      const trips = mobiTrips(10);
+      expect(trips.map(trip => [trip.package, trip.status, trip.total.amount])).toEqual([
+        ['Classic', 'valid', 4_15],
+        ['Ebike', 'valid', 5_90],
+      ]);
+      expect(mobiTrips(10, 1, 3)).toEqual(trips);
+      expect(mobiTrips(1).map(trip => trip.total.amount)).toEqual([1_54, 2_39]);
+    });
+
+    it('only offers bikes for one rider', () => {
+      expect(mobiTrips(10, 2)).toHaveLength(0);
+    });
+
+    it('limits a single rental to 16 hours', () => {
+      expect(mobiTrips(0)).toHaveLength(0);
+      expect(mobiTrips(toHours(16))).toHaveLength(2);
+      expect(mobiTrips(toHours(16) + 1)).toHaveLength(0);
+    });
+  });
+
   it('small passenger count changes nothing', () => {
     const computed = computeAllTripCosts(packages, minutes, distance, 2);
     const available = computed.filter(tripCost => tripCost.status === 'valid');
