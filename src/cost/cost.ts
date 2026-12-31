@@ -2,7 +2,7 @@ import { calculateTripFees } from './trip';
 import { calculateTimeCost } from './time';
 import { calculateDistanceCost } from './distance';
 import { Money } from '../Money';
-import { PackageConfig } from '../config/types';
+import { PackageConfig, TripOptions } from '../config/types';
 
 type TripCost = {
   package: string;
@@ -21,9 +21,11 @@ export function computeAllTripCosts(
   carSharePackages: PackageConfig[],
   minutes: number,
   distance: number,
-  passengers: number = 1
+  passengers: number = 1,
+  options: TripOptions = {}
 ): TripCost[] {
   return carSharePackages
+    .filter(pack => !pack.isAvailable || pack.isAvailable(minutes, passengers, options))
     .map(pack => computeTripCost(pack, minutes, distance, passengers))
     .sort((costA, costB) => {
       if (costA.status !== 'valid' && costB.status === 'valid') {

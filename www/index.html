@@ -75,7 +75,7 @@
         margin-right: 0.5rem;
       }
 
-      input {
+      input[type="number"] {
         width: 100px;
       }
 
@@ -145,6 +145,16 @@
         <label><input id="passengersInput" type="number" min="1" value="1" /></label>
         <p id="passengersError" class="validation" hidden>How many people are travelling?</p>
       </div>
+      <div class="fieldset">
+        <label>
+          <input id="mobiZoneInput" type="checkbox" />
+          My trip starts and ends at Mobi stations
+        </label>
+        (<a href="https://www.mobibikes.ca/en/map" target="_blank" rel="noopener">station map</a>)
+        <small class="calculate-disclaimer">
+          Mobi pay-per-ride fares use the time above. One rider only, up to 16 hours.
+        </small>
+      </div>
       <button type="submit" class="calculate-button">Calculate Costs</button>
       <small class="calculate-disclaimer"
         >* Excluding tax.
@@ -175,6 +185,7 @@
 
     const distanceInput = document.querySelector('#distanceInput');
     const passengersInput = document.querySelector('#passengersInput');
+    const mobiZoneInput = document.querySelector('#mobiZoneInput');
     const resultsSection = document.querySelector('#results');
     const resultsTable = document.querySelector('.results__table');
 
@@ -222,7 +233,9 @@
       );
       if (!passengersValid) return;
 
-      const costComparison = computeAllTripCosts(packages, minutes, distance, passengers);
+      const costComparison = computeAllTripCosts(packages, minutes, distance, passengers, {
+        inMobiZone: mobiZoneInput.checked,
+      });
       console.log(costComparison);
       resultsTable.innerHTML = buildResultsTable(costComparison);
       resultsSection.removeAttribute('hidden');

@@ -11,6 +11,9 @@ Try it out at https://carshare.now.sh
 - [Evo](https://evo.ca) - one-way carsharing company
 - [Modo](https://modo.coop) - two-way carsharing co-operative
 - [Lyft](https://www.lyft.com/rider/cities/vancouver-bc) - ridesharing company
+- [Mobi](https://www.mobibikes.ca/en/offers-subscription) - pay-per-ride bike sharing (Classic and Ebike)
+
+For Mobi, check the [station map](https://www.mobibikes.ca/en/map) and confirm both ends of your trip in the form. The estimate uses the same duration you enter for the other services. It covers one rider for up to [16 hours](https://www.mobibikes.ca/en/terms-and-conditions).
 
 ## Development
 
